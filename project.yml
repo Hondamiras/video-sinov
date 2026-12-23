@@ -1,0 +1,39 @@
+name: VideoSinov
+options:
+  bundleIdPrefix: shaxsiy
+  deploymentTarget:
+    iOS: "16.0"
+packages:
+  VaultCore:
+    path: Core
+targets:
+  VideoSinov:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - package: VaultCore
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Video sinov
+        CFBundleShortVersionString: "0.1"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        # Havolalar istalgan saytdan, http:// dan ham bo'lishi mumkin.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: shaxsiy.video.sinov
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+schemes:
+  VideoSinov:
+    build:
+      targets:
+        VideoSinov: all

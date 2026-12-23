@@ -1,0 +1,39 @@
+name: Ilovani yig'ish
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shifrlash testlari
+        run: swift test --package-path Core
+      - name: Xcode loyihasini yaratish
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Ilovani imzosiz yig'ish
+        run: >
+          xcodebuild build
+          -project VideoSinov.xcodeproj
+          -scheme VideoSinov
+          -configuration Release
+          -destination 'generic/platform=iOS'
+          -derivedDataPath build
+          CODE_SIGNING_ALLOWED=NO
+      - name: IPA fayl qilish
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/VideoSinov.app Payload/
+          zip -qry VideoSinov.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VideoSinov
+          path: VideoSinov.ipa
+          if-no-files-found: error
+          retention-days: 7
