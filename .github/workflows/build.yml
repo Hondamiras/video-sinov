@@ -6,13 +6,19 @@ permissions:
   contents: read
 
 jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shifrlash testlari
+        run: swift test --package-path Core
+
   build:
     runs-on: macos-15
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Shifrlash testlari
-        run: swift test --package-path Core
       - name: Xcode loyihasini yaratish
         run: |
           brew install xcodegen
