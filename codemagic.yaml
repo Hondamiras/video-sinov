@@ -1,0 +1,34 @@
+workflows:
+  sinov:
+    name: Sinov ilovasi
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      xcode: latest
+    # "triggering" ataylab yo'q: faqat qo'lda boshlanadi, bepul daqiqalar bekorga ketmaydi.
+    scripts:
+      - name: Shifrlash testlari
+        script: swift test --package-path Core
+      - name: Xcode loyihasini yaratish
+        script: |
+          set -e
+          command -v xcodegen || brew install xcodegen
+          xcodegen generate
+      - name: Ilovani imzosiz yig'ish
+        script: |
+          set -e
+          xcodebuild build \
+            -project VideoSinov.xcodeproj \
+            -scheme VideoSinov \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
+      - name: IPA fayl qilish
+        script: |
+          set -e
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/VideoSinov.app Payload/
+          zip -qry VideoSinov.ipa Payload
+    artifacts:
+      - VideoSinov.ipa
